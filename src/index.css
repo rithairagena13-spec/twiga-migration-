@@ -32,3 +32,64 @@ button:disabled {
   background: #d6a756;
   color: #173f35;
 }
+
+/* Dark mode readability */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #111C19;
+  color: #F5F5F0;
+}
+
+/* Main backgrounds and cards */
+html.dark [class~="bg-white"] {
+  background-color: #1D2B26 !important;
+}
+
+html.dark [class~="bg-[#F7F6F1]"] {
+  background-color: #111C19 !important;
+}
+
+/* Text colors */
+html.dark [class~="text-[#263238]"] {
+  color: #F5F5F0 !important;
+}
+
+html.dark [class~="text-[#84908B]"] {
+  color: #B8C5BE !important;
+}
+
+/* Borders */
+html.dark [class~="border-[#E8E9E3]"],
+html.dark [class~="border-[#DADDD5]"] {
+  border-color: #394A42 !important;
+}
+
+/* Inputs and dropdowns */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #263831;
+  color: #F5F5F0;
+  border-color: #52645A;
+}
+
+html.dark input::placeholder {
+  color: #AAB8AF;
+}
+
+/* Hover backgrounds */
+html.dark [class~="hover:bg-[#F7F6F1]"]:hover {
+  background-color: #30453A !important;
+}
+
+html.dark [class~="bg-[#F7F6F1]"] {
+  color: #F5F5F0;
+}
+
+/* Dashed borders */
+html.dark [class~="border-dashed"] {
+  border-color: #52645A;
+}
