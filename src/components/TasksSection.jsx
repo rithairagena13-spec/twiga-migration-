@@ -25,15 +25,14 @@ export default function TasksSection({ tasks, subjects }) {
   const [filter, setFilter] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     const savedFilter = params.get("filter");
+
     return ["all", "pending", "done"].includes(savedFilter)
       ? savedFilter
       : "all";
   });
 
   const [taskTitle, setTaskTitle] = useState("");
-  const [taskSubject, setTaskSubject] = useState(
-    subjects[0]?.id ?? ""
-  );
+  const [taskSubject, setTaskSubject] = useState(subjects[0]?.id ?? "");
   const [taskDate, setTaskDate] = useState("");
   const [subjectName, setSubjectName] = useState("");
   const [showSubjectForm, setShowSubjectForm] = useState(false);
@@ -51,10 +50,7 @@ export default function TasksSection({ tasks, subjects }) {
     };
 
     window.addEventListener("popstate", handlePopState);
-
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   useEffect(() => {
@@ -125,13 +121,13 @@ export default function TasksSection({ tasks, subjects }) {
   };
 
   return (
-    <section className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <h2 className="text-2xl font-bold text-[#263238]">
+    <section className="w-full min-w-0 space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h2 className="text-2xl font-bold text-[#263238] dark:text-white">
             My Tasks
           </h2>
-          <p className="mt-1 text-sm text-[#84908B]">
+          <p className="mt-1 text-sm leading-relaxed text-[#84908B]">
             Organize your learning and keep track of your progress.
           </p>
         </div>
@@ -139,7 +135,7 @@ export default function TasksSection({ tasks, subjects }) {
         <button
           type="button"
           onClick={() => setShowSubjectForm(!showSubjectForm)}
-          className="flex items-center justify-center gap-2 rounded-xl border border-[#E8E9E3] bg-white px-4 py-3 text-sm font-semibold text-[#173F35] transition hover:bg-[#F7F6F1]"
+          className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-[#E8E9E3] bg-white px-4 py-3 text-sm font-semibold text-[#173F35] transition hover:bg-[#F7F6F1] sm:w-auto"
         >
           {showSubjectForm ? <X size={17} /> : <BookOpen size={17} />}
           {showSubjectForm ? "Close" : "Add Subject"}
@@ -149,19 +145,20 @@ export default function TasksSection({ tasks, subjects }) {
       {showSubjectForm && (
         <form
           onSubmit={handleAddSubject}
-          className="flex flex-col gap-3 rounded-2xl border border-[#E8E9E3] bg-white p-5 sm:flex-row"
+          className="flex min-w-0 flex-col gap-3 rounded-2xl border border-[#E8E9E3] bg-white p-4 sm:flex-row sm:p-5"
         >
           <input
             type="text"
             value={subjectName}
             onChange={(event) => setSubjectName(event.target.value)}
             placeholder="Enter subject name"
-            className="min-w-0 flex-1 rounded-xl border border-[#E8E9E3] px-4 py-3 text-sm outline-none focus:border-[#173F35]"
+            className="w-full min-w-0 flex-1 rounded-xl border border-[#E8E9E3] px-4 py-3 text-sm outline-none focus:border-[#173F35]"
           />
 
           <button
             type="submit"
-            className="rounded-xl bg-[#173F35] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#245747]"
+            disabled={!subjectName.trim()}
+            className="w-full shrink-0 rounded-xl bg-[#173F35] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#245747] disabled:opacity-50 sm:w-auto"
           >
             Save Subject
           </button>
@@ -170,26 +167,26 @@ export default function TasksSection({ tasks, subjects }) {
 
       <form
         onSubmit={handleAddTask}
-        className="rounded-2xl border border-[#E8E9E3] bg-white p-5 shadow-sm"
+        className="min-w-0 rounded-2xl border border-[#E8E9E3] bg-white p-4 shadow-sm sm:p-5"
       >
         <h3 className="mb-4 font-bold text-[#263238]">
           Add a New Task
         </h3>
 
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
           <input
             type="text"
             value={taskTitle}
             onChange={(event) => setTaskTitle(event.target.value)}
             placeholder="What do you need to study?"
-            className="rounded-xl border border-[#E8E9E3] px-4 py-3 text-sm outline-none focus:border-[#173F35] md:col-span-2"
+            className="w-full min-w-0 rounded-xl border border-[#E8E9E3] px-4 py-3 text-sm outline-none focus:border-[#173F35] sm:col-span-2"
           />
 
           <select
             value={activeTaskSubject}
             onChange={(event) => setTaskSubject(event.target.value)}
             disabled={subjects.length === 0}
-            className="rounded-xl border border-[#E8E9E3] bg-white px-4 py-3 text-sm outline-none focus:border-[#173F35]"
+            className="w-full min-w-0 rounded-xl border border-[#E8E9E3] bg-white px-4 py-3 text-sm outline-none focus:border-[#173F35]"
           >
             {subjects.length === 0 && (
               <option value="">Add a subject first</option>
@@ -206,22 +203,22 @@ export default function TasksSection({ tasks, subjects }) {
             type="date"
             value={taskDate}
             onChange={(event) => setTaskDate(event.target.value)}
-            className="rounded-xl border border-[#E8E9E3] px-4 py-3 text-sm outline-none focus:border-[#173F35]"
+            className="w-full min-w-0 rounded-xl border border-[#E8E9E3] px-4 py-3 text-sm outline-none focus:border-[#173F35]"
           />
         </div>
 
         <button
           type="submit"
           disabled={!taskTitle.trim() || !activeTaskSubject}
-          className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#173F35] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#245747] disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#173F35] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#245747] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           <Plus size={17} />
           Add Task
         </button>
       </form>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="flex min-w-0 flex-col gap-3">
+        <div className="relative min-w-0">
           <Search
             size={18}
             className="absolute left-4 top-1/2 -translate-y-1/2 text-[#84908B]"
@@ -232,17 +229,17 @@ export default function TasksSection({ tasks, subjects }) {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search your tasks..."
-            className="w-full rounded-xl border border-[#E8E9E3] bg-white py-3 pl-11 pr-4 text-sm outline-none focus:border-[#173F35]"
+            className="w-full min-w-0 rounded-xl border border-[#E8E9E3] bg-white py-3 pl-11 pr-4 text-sm outline-none focus:border-[#173F35]"
           />
         </div>
 
-        <div className="flex gap-2">
+        <div className="grid grid-cols-3 gap-2">
           {["all", "pending", "done"].map((option) => (
             <button
               key={option}
               type="button"
               onClick={() => setFilter(option)}
-              className={`rounded-xl px-4 py-3 text-sm font-semibold capitalize transition ${
+              className={`rounded-xl px-2 py-3 text-sm font-semibold capitalize transition ${
                 filter === option
                   ? "bg-[#173F35] text-white"
                   : "border border-[#E8E9E3] bg-white text-[#84908B] hover:bg-[#F7F6F1]"
@@ -254,9 +251,9 @@ export default function TasksSection({ tasks, subjects }) {
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="min-w-0 space-y-3">
         {visibleTasks.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#DADDD5] bg-white px-5 py-12 text-center">
+          <div className="rounded-2xl border border-dashed border-[#DADDD5] bg-white px-4 py-12 text-center sm:px-5">
             <BookOpen
               size={32}
               className="mx-auto mb-3 text-[#84908B]"
@@ -277,7 +274,7 @@ export default function TasksSection({ tasks, subjects }) {
             return (
               <article
                 key={task.id}
-                className="flex items-center gap-4 rounded-2xl border border-[#E8E9E3] bg-white p-4 shadow-sm transition hover:shadow-md"
+                className="flex min-w-0 items-start gap-3 rounded-2xl border border-[#E8E9E3] bg-white p-3 shadow-sm transition hover:shadow-md sm:items-center sm:gap-4 sm:p-4"
               >
                 <button
                   type="button"
@@ -285,7 +282,7 @@ export default function TasksSection({ tasks, subjects }) {
                   aria-label={
                     task.completed ? "Mark task as pending" : "Complete task"
                   }
-                  className="shrink-0 text-[#173F35]"
+                  className="mt-1 shrink-0 text-[#173F35] sm:mt-0"
                 >
                   {task.completed ? (
                     <CheckCircle2 size={23} />
@@ -296,7 +293,7 @@ export default function TasksSection({ tasks, subjects }) {
 
                 <div className="min-w-0 flex-1">
                   <h3
-                    className={`truncate font-semibold ${
+                    className={`break-words font-semibold ${
                       task.completed
                         ? "text-[#84908B] line-through"
                         : "text-[#263238]"
@@ -305,13 +302,13 @@ export default function TasksSection({ tasks, subjects }) {
                     {task.title}
                   </h3>
 
-                  <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[#84908B]">
-                    <span className="rounded-full bg-[#F7F6F1] px-3 py-1">
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#84908B]">
+                    <span className="max-w-full truncate rounded-full bg-[#F7F6F1] px-3 py-1">
                       {subject?.name ?? "No subject"}
                     </span>
 
                     {task.dueDate && (
-                      <span className="flex items-center gap-1">
+                      <span className="flex shrink-0 items-center gap-1">
                         <CalendarDays size={13} />
                         {task.dueDate}
                       </span>

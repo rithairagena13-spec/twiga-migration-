@@ -27,6 +27,7 @@ export default function TimerDisplay() {
 
     update();
     const interval = setInterval(update, 1000);
+
     return () => clearInterval(interval);
   }, [timer.running, timer.startedAt]);
 
@@ -47,13 +48,13 @@ export default function TimerDisplay() {
   }
 
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-800">
+    <section className="w-full min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-6 dark:bg-slate-800">
       <div className="mb-4 flex items-center gap-2">
-        <Clock3 className="text-emerald-700" />
+        <Clock3 className="shrink-0 text-emerald-700" size={20} />
         <h2 className="font-bold">Focus timer</h2>
       </div>
 
-      <p className="mb-5 text-center text-5xl font-bold tracking-wider text-[#173F35] dark:text-white">
+      <p className="mb-5 text-center text-4xl font-bold tracking-wider text-[#173F35] sm:text-5xl dark:text-white">
         {minutes}:{seconds}
       </p>
 
@@ -61,7 +62,7 @@ export default function TimerDisplay() {
         value={timer.running ? timer.subjectId : selectedSubject}
         disabled={timer.running}
         onChange={(event) => setSelectedSubject(event.target.value)}
-        className="mb-4 w-full rounded-xl border border-slate-200 bg-transparent p-3 dark:border-slate-600"
+        className="mb-4 w-full min-w-0 rounded-xl border border-slate-200 bg-transparent p-3 dark:border-slate-600"
       >
         {subjects.map((subject) => (
           <option key={subject.id} value={subject.id}>
@@ -73,13 +74,13 @@ export default function TimerDisplay() {
       <button
         onClick={timer.running ? stop : start}
         disabled={!timer.running && !selectedSubject}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#173F35] p-3 font-semibold text-white disabled:opacity-50"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#173F35] p-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
       >
         {timer.running ? <Pause size={18} /> : <Play size={18} />}
         {timer.running ? "Finish session" : "Start focusing"}
       </button>
 
-      <p className="mt-3 text-center text-xs text-slate-500">
+      <p className="mt-3 text-center text-xs leading-relaxed text-slate-500">
         Your timer updates locally without updating the Redux store every second.
       </p>
     </section>
